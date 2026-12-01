@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Cotizador de polos con telas · Videos · eless</title>
+<style>
+  :root { --cobalto: #2457E6; --tinta: #0A0A0A; --gris: #5B6170; --borde: #E4E6EB; --suave: #F7F8FA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 "Segoe UI", Inter, Arial, sans-serif; color: var(--tinta); background: #fff; }
+  header { background: var(--tinta); color: #fff; padding: 28px 20px 24px; }
+  .marco { max-width: 1100px; margin: 0 auto; }
+  .marca { font-weight: 800; font-size: 26px; letter-spacing: -.5px; }
+  .marca i { display: block; width: 58px; height: 4px; border-radius: 4px; background: var(--cobalto); margin-top: 2px; }
+  h1 { margin: 18px 0 6px; font-size: clamp(24px, 4vw, 34px); line-height: 1.15; }
+  header p { margin: 0; color: #C9CDD6; max-width: 640px; }
+  .sello { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px; background: rgba(36,87,230,.18); color: #B9CCFF; font-size: 13px; font-weight: 600; }
+  main { padding: 24px 20px 60px; }
+  .pestanas { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--borde); border-radius: 999px; background: var(--suave); margin-bottom: 22px; }
+  .pestanas button { border: 0; background: none; padding: 9px 18px; border-radius: 999px; font: 600 14px inherit; color: var(--gris); cursor: pointer; }
+  .pestanas button[aria-selected="true"] { background: var(--cobalto); color: #fff; }
+  .grilla { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+  .grilla.cel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  article { border: 1px solid var(--borde); border-radius: 18px; overflow: hidden; background: #fff; }
+  video { display: block; width: 100%; background: #000; }
+  .cel video { aspect-ratio: 9 / 16; }
+  .info { padding: 14px 16px 16px; }
+  .num { color: var(--cobalto); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  h2 { margin: 2px 0 4px; font-size: 18px; }
+  .info p { margin: 0; color: var(--gris); font-size: 14px; }
+  [hidden] { display: none !important; }
+  footer { border-top: 1px solid var(--borde); color: var(--gris); font-size: 13px; padding: 18px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marco">
+    <div class="marca">eless<i></i></div>
+    <h1>Cotizador de polos con telas</h1>
+    <p>Cómo armar una cotización de polos eligiendo calidad, tela y título, y cómo se manejan las telas y los precios en el ERP.</p>
+    <span class="sello">Ya disponible en el ERP</span>
+  </div>
+</header>
+<main>
+  <div class="marco">
+    <div class="pestanas" role="tablist" aria-label="Versión del video">
+      <button role="tab" aria-selected="true" data-version="computadora">Computadora</button>
+      <button role="tab" aria-selected="false" data-version="celular">Celular</button>
+    </div>
+    <div class="grilla" id="grilla"></div>
+  </div>
+</main>
+<footer><div class="marco">¿Dudas o ideas? Envía tus comentarios a Sistemas.</div></footer>
+<script>
+  const VIDEOS = [
+    { n: 1, titulo: "Armar un modelo", texto: "Calidad, tela, título, personalización, lista de precios y tallas de XS a 3XL." },
+    { n: 2, titulo: "Mismo modelo con otra calidad o título", texto: "La cotización agrupada: duplicar, editar y quitar; precios por aprobar y borrador." },
+    { n: 3, titulo: "El PDF de la cotización", texto: "Una tarjeta por modelo con su tabla de tallas, resumen y totales con IGV." },
+    { n: 4, titulo: "Telas y precios", texto: "Telas y títulos por calidad, lista de precios público y mayorista, y aprobación de Gerencia." },
+  ];
+  const grilla = document.getElementById("grilla");
+  function pintar(version) {
+    grilla.className = version === "celular" ? "grilla cel" : "grilla";
+    grilla.innerHTML = VIDEOS.map((v) => `
+      <article>
+        <video controls preload="none" playsinline poster="portadas/cotizador-${v.n}-${version}.jpg">
+          <source src="videos/cotizador-${v.n}-${version}.mp4" type="video/mp4">
+        </video>
+        <div class="info">
+          <div class="num">Video ${v.n} de 4</div>
+          <h2>${v.titulo}</h2>
+          <p>${v.texto}</p>
+        </div>
+      </article>`).join("");
+  }
+  document.querySelectorAll(".pestanas button").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".pestanas button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      pintar(b.dataset.version);
+    });
+  });
+  // En el celular se abre directo la versión vertical.
+  const inicial = window.matchMedia("(max-width: 700px)").matches ? "celular" : "computadora";
+  document.querySelector(`.pestanas button[data-version="${inicial}"]`).click();
+</script>
+</body>
+</html>
